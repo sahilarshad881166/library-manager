@@ -69,6 +69,23 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+void changeAvailability(std::vector<Book>& books, int id, bool makeAvailable) {
+    for (Book& book : books) {
+        if (book.id != id) {
+            continue;
+        }
+        if (book.available == makeAvailable) {
+            std::cout << (makeAvailable ? "Book is already available.\n"
+                                       : "Book is already issued.\n");
+            return;
+        }
+        book.available = makeAvailable;
+        std::cout << (makeAvailable ? "Book returned.\n" : "Book issued.\n");
+        return;
+    }
+    std::cout << "Book not found.\n";
+}
+
 int main() {
     std::vector<Book> books;
 
