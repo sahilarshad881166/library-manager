@@ -31,10 +31,23 @@ void printBook(const Book& book) {
               << (book.available ? "Available" : "Issued") << '\n';
 }
 
+const Book* findBookById(const std::vector<Book>& books, int id) {
+    for (const Book& book : books) {
+        if (book.id == id) {
+            return &book;
+        }
+    }
+    return nullptr;
+}
+
 void addBook(std::vector<Book>& books) {
     const auto id = readNumber("Book ID: ");
     if (!id || *id <= 0) {
         std::cout << "Enter a positive whole-number ID.\n";
+        return;
+    }
+    if (findBookById(books, *id)) {
+        std::cout << "A book with that ID already exists.\n";
         return;
     }
 
@@ -94,15 +107,6 @@ void displayBooks(const std::vector<Book>& books) {
     for (const Book& book : books) {
         printBook(book);
     }
-}
-
-const Book* findBookById(const std::vector<Book>& books, int id) {
-    for (const Book& book : books) {
-        if (book.id == id) {
-            return &book;
-        }
-    }
-    return nullptr;
 }
 
 void searchBooks(const std::vector<Book>& books) {
