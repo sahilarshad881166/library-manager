@@ -69,12 +69,35 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+const Book* findBookById(const std::vector<Book>& books, int id) {
+    for (const Book& book : books) {
+        if (book.id == id) {
+            return &book;
+        }
+    }
+    return nullptr;
+}
+
+void searchBooks(const std::vector<Book>& books) {
+    const auto id = readNumber("Book ID to search: ");
+    if (!id || *id <= 0) {
+        std::cout << "Enter a positive whole-number ID.\n";
+        return;
+    }
+
+    if (const Book* book = findBookById(books, *id)) {
+        printBook(*book);
+    } else {
+        std::cout << "Book not found.\n";
+    }
+}
+
 int main() {
     std::vector<Book> books;
 
     while (std::cin) {
         std::cout << "\nLibrary Manager\n";
-        std::cout << "1. Add book\n2. Display all books\n0. Exit\n";
+        std::cout << "1. Add book\n2. Display all books\n3. Search by ID\n0. Exit\n";
         const auto choice = readNumber("Choice: ");
         if (!choice) {
             if (std::cin) {
@@ -92,6 +115,9 @@ int main() {
                 break;
             case 2:
                 displayBooks(books);
+                break;
+            case 3:
+                searchBooks(books);
                 break;
             default:
                 std::cout << "Unknown menu option.\n";
