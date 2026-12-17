@@ -57,6 +57,33 @@ void addBook(std::vector<Book>& books) {
     std::cout << "Book added.\n";
 }
 
+void changeAvailability(std::vector<Book>& books, int id, bool makeAvailable) {
+    for (Book& book : books) {
+        if (book.id != id) {
+            continue;
+        }
+        if (book.available == makeAvailable) {
+            std::cout << (makeAvailable ? "Book is already available.\n"
+                                       : "Book is already issued.\n");
+            return;
+        }
+        book.available = makeAvailable;
+        std::cout << (makeAvailable ? "Book returned.\n" : "Book issued.\n");
+        return;
+    }
+    std::cout << "Book not found.\n";
+}
+
+void promptAvailabilityChange(std::vector<Book>& books, bool makeAvailable) {
+    const auto id = readNumber(makeAvailable ? "Book ID to return: "
+                                             : "Book ID to issue: ");
+    if (!id || *id <= 0) {
+        std::cout << "Enter a positive whole-number ID.\n";
+        return;
+    }
+    changeAvailability(books, *id, makeAvailable);
+}
+
 void displayBooks(const std::vector<Book>& books) {
     if (books.empty()) {
         std::cout << "The catalog is empty.\n";
@@ -97,7 +124,8 @@ int main() {
 
     while (std::cin) {
         std::cout << "\nLibrary Manager\n";
-        std::cout << "1. Add book\n2. Display all books\n3. Search by ID\n0. Exit\n";
+        std::cout << "1. Add book\n2. Display all books\n3. Search by ID\n"
+                     "4. Issue book\n5. Return book\n0. Exit\n";
         const auto choice = readNumber("Choice: ");
         if (!choice) {
             if (std::cin) {
@@ -107,6 +135,12 @@ int main() {
         }
 
         switch (*choice) {
+            case 4:
+                promptAvailabilityChange(books, false);
+                break;
+            case 5:
+                promptAvailabilityChange(books, true);
+                break;
             case 0:
                 std::cout << "Goodbye.\n";
                 return 0;
