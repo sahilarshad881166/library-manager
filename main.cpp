@@ -69,6 +69,15 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+const Book* findBookById(const std::vector<Book>& books, int id) {
+    for (const Book& book : books) {
+        if (book.id == id) {
+            return &book;
+        }
+    }
+    return nullptr;
+}
+
 int main() {
     std::vector<Book> books;
 
